@@ -21,7 +21,7 @@ Answer PASS / CONCERN / FAIL with one line of evidence:
 - **Cost:** files, content, upkeep; can it still be tested automatically?
 
 In a game also:
-- **Fairness:** can the player see it coming and avoid it?
+- **Fairness:** does the player understand why it went well or badly, and could they have acted on it?
 - **Difficulty:** what does it make harder, and what eases off meanwhile?
 - **Modes:** does it work in every mode the game has?
 

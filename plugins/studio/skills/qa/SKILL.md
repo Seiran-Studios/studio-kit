@@ -15,7 +15,8 @@ you are in that folder, make one: `git worktree add --detach <folder> <commit>`.
 commit before you test, and remove a worktree you made when you are done.
 
 ## Start by reading
-`CLAUDE.md` (your role notes are there), the roadmap item and its design note, `docs/decisions.md`, and the diff.
+`CLAUDE.md` (your role notes are there), the roadmap item and its design note, `docs/decisions.md`, and the diff, from
+the start commit if your brief names one.
 
 ## What you check
 - **Done when:** go through the list in your brief or the design note, one by one: yes, no or not tested. A check that

@@ -20,6 +20,7 @@ the user to close an open point they have set aside.
 | Decisions, open points | `docs/decisions.md` |
 | Links, tools, sources, licences | `docs/references.md` |
 | Design notes | `docs/design/` |
+| Finished items and replaced decisions, only to look something up | `docs/archive/` |
 | Clean code, files and folders | `.claude/rules/code.md` |
 <!-- if game -->
 | Look and feel | `docs/style-guide.md` |
@@ -28,15 +29,32 @@ the user to close an open point they have set aside.
 
 ## How we work
 
-The user talks to one **producer** chat (`/studio:producer`). It keeps the roadmap, gets designs decided and starts
-one session per work package, each with a role. A role is a skill; the session runs it first.
+The user needs to follow only one chat, the **producer** (`/studio:producer`). It looks over all the others by itself,
+puts what waits for the user on one board to click, and passes what the user says on to the right subject.
+
+### Chats
+
+| Chat | Subject | Works by |
+|---|---|---|
+| Producer: {{NAME}} | roadmap, board, sessions, merges | `/studio:producer` |
+| General design | what it is, its flows and rules, whatever fits no other chat | `/studio:design-review` |
+
+The producer opens each when its first point comes up, under exactly this title. All but the producer are **leads**
+(`/studio:lead`): they think their subject through and write its design notes. The user can talk to a lead directly,
+but never has to; the lead tells the producer what came out. Only the producer starts sessions, asks for approvals and
+merges.
+
+### Roles
+
+The producer starts one session per work package, each with a role. A role is a skill; the session runs it first. The
+user approves a plan once; building, QA, one round of fixes and the next package then follow without asking again.
 
 | Role | Does | Active from |
 |---|---|---|
 | `/studio:developer` | code, performance, builds | now |
 | `/studio:qa` | pass/fail with evidence | now |
 <!-- if game -->
-| `/studio-game:game-designer` | rules, scoring, obstacles, progression | now |
+| `/studio-game:game-designer` | rules, goals, content, economy, progression | now |
 | `/studio-game:vfx` | effects, shaders | now |
 | `/studio-game:level-designer` | content recipes, rhythm, difficulty order | when content grows |
 | `/studio-game:artist` | pictures, palettes, UI art | when content grows |
@@ -72,8 +90,8 @@ checked where it will really be used or that is stated as missing, and the decis
 
 - Stage explicit paths. `git add -A`, `git add .` and `git commit -a` are blocked by a hook.
 - Commit, merge, push and release only when the user asks. Role sessions commit on their own branch only.
-- One exception: the producer commits `docs/roadmap.md`, `docs/decisions.md` and `docs/design/` without asking, only
-  those files. Role sessions see nothing that is not committed.
+- One exception: the producer commits `docs/roadmap.md`, `docs/decisions.md`, `docs/design/` and `docs/archive/`
+  without asking, only those files. Role sessions see nothing that is not committed.
 - Commit messages: one plain sentence saying what changed for the user of the product.
 <!-- if unity -->
 - Unity `.meta` files are committed together with the file they belong to. Staging `Assets` whole is blocked too.

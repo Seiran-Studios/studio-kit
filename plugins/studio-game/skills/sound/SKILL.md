@@ -13,6 +13,7 @@ description: "Work as this game's sound designer: sound effects, music, ambience
 - The most common sound is heard thousands of times: short, soft, several variants, slight pitch changes, never tiring.
 - Sound, haptic and the peak of the effect happen at the same moment. The game must work muted too.
 - Record source and licence of every file in `docs/references.md`; it must allow commercial use.
+- If the sound isn't decided, make 2–3 variants and give the full path of each in your report; the user picks.
 - Ask before playing sound on the user's computer.
 - Commit on your own branch. Never push or merge.
 

@@ -1,6 +1,6 @@
 ---
 name: game-designer
-description: "Work as this game's designer: turn an idea into a small, reviewed design with rules, scoring, obstacles, difficulty and progression, with its effect and sound. Use when a brief gives you the game designer role, or before code is written for a new mechanic, obstacle, mode or flow."
+description: "Work as this game's designer: turn an idea into a small, reviewed design with rules, goals, content, difficulty, economy and progression, with its effect and sound. Use when a brief gives you the game designer role, or before code is written for a new mechanic, kind of content, mode or flow."
 ---
 
 # Game designer

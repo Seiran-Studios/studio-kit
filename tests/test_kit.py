@@ -207,6 +207,39 @@ class Kit(unittest.TestCase):
             text = path.read_text()
             self.assertNotRegex(text, r"\{\{[A-Z]+\}\}|<!-- (if \w+|end) -->", path)
 
+    def test_every_project_gets_chats(self):
+        self.init()
+        text = (self.root / "CLAUDE.md").read_text()
+        self.assertIn("| Producer: Tiny Boat |", text)
+        self.assertIn("| General design |", text)
+        self.assertIn("## Waiting for the user", (self.root / "docs/roadmap.md").read_text())
+
+    def test_board_example_is_complete(self):
+        text = (SOURCE / "skills/producer/board.html").read_text()
+        data = json.loads(re.search(r'id="board-data">(.*?)</script>', text, re.S)[1])
+        self.assertEqual(set(re.findall(r"labels\.(\w+)", text)), set(data["labels"]))
+        for row in data["rows"]:
+            self.assertEqual(set(row), {"no", "from", "question", "why", "options"})
+            self.assertGreaterEqual(len(row["options"]), 2)
+
+    def test_choices_page_holds_the_files(self):
+        script = self.kit / "scripts/show_choices.py"
+        (self.tmp / "a.png").write_bytes(b"picture")
+        (self.tmp / "b.mp3").write_bytes(b"sound")
+        out = self.tmp / "work/board/W-1.html"
+
+        def run(*choice):
+            return subprocess.run([sys.executable, script, out, "--title", "Which <one>?", "--choice", "A", "a.png",
+                                   "--choice", *choice], cwd=self.tmp, capture_output=True, text=True)
+
+        self.assertEqual(run("B", "b.mp3").returncode, 0)
+        page = out.read_text()
+        self.assertIn("Which &lt;one&gt;?", page)
+        self.assertIn("data:image/png;base64,cGljdHVyZQ==", page)
+        self.assertIn("<audio", page)
+        self.assertIn("no such file", run("B", "nope.png").stderr)
+        self.assertIn("not a picture", run("B", "pillars.md").stderr)
+
     def test_every_named_skill_exists(self):
         plugins = SOURCE.parent
         texts = [SOURCE.parent.parent / "README.md", *plugins.rglob("*.md"), *plugins.rglob("*.py")]

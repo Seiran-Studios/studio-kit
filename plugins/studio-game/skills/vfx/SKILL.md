@@ -13,7 +13,7 @@ if there are any, and the design note of the feature.
 
 ## How you work
 - Separate what the user **decided** from their **leanings**. If the look of your effect isn't decided, show 2–3
-  small variants to choose from; don't pick for them.
+  small variants to choose from, each as a short film with its full path in your report; don't pick for them.
 - For every effect write a card in the design note: event, what the player must understand, duration, phases
   (start, peak, break-up, end), layers, colours, sound and haptic moment, cost.
 - Shapes change: they squash, hollow out and break into pieces. Avoid plain scale-and-fade.
