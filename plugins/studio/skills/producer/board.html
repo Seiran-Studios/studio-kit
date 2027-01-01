@@ -1,0 +1,115 @@
+<style>
+#board fieldset { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px 32px; margin: 0; padding: 20px 0; border: 0; border-top: 0.5px solid var(--border-strong); min-width: 0; }
+#board .question { font-size: 16px; font-weight: 500; line-height: 1.4; margin: 0 0 4px; }
+#board .quiet { font-size: 13px; line-height: 1.5; color: var(--text-secondary); margin: 0; }
+#board .from { margin-top: 8px; }
+#board label { display: flex; align-items: baseline; gap: 10px; padding: 9px 8px; font-size: 14px; line-height: 1.4; border-bottom: 0.5px solid var(--border); cursor: pointer; }
+#board label:hover { background: var(--fill-ghost-hover); }
+#board label:has(:checked) { background: var(--fill-ghost-selected); font-weight: 500; }
+#board input[type=radio] { flex: none; margin: 0; position: relative; top: 2px; accent-color: var(--text-primary); }
+#board label .quiet { margin-left: auto; padding-left: 8px; font-weight: 400; white-space: nowrap; }
+#board input[type=text] { width: 100%; box-sizing: border-box; padding: 9px 8px; height: auto; font-size: 14px; background: transparent; border: 0; border-radius: 0; }
+#board-end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 16px 0 8px; border-top: 0.5px solid var(--border-strong); }
+#board-send { background: var(--fill-primary); color: var(--on-primary); border-color: transparent; }
+</style>
+<h2 class="sr-only" id="board-title"></h2>
+<div id="board"></div>
+<div id="board-end">
+  <button type="button" id="board-send"></button>
+  <span id="board-note" aria-live="polite" style="font-size: 13px; color: var(--text-secondary);"></span>
+</div>
+<script type="application/json" id="board-data">
+{
+  "labels": {
+    "title": "2 questions wait for you",
+    "recommended": "my pick",
+    "other": "Something else, or a remark",
+    "send": "Answer",
+    "later": "What you skip stays on the board.",
+    "sent": "Your answers are in the message box. Send them when you are ready.",
+    "empty": "Pick or write at least one answer first."
+  },
+  "rows": [
+    {
+      "no": "W-1",
+      "from": "Foe design",
+      "question": "Should the crowd stay when a boss arrives?",
+      "why": "The way out stays open in 97% of the measured fights.",
+      "options": ["Yes, it stays", "No, it leaves"]
+    },
+    {
+      "no": "W-2",
+      "from": "Producer",
+      "question": "Merge the new look into main?",
+      "why": "QA passed it. Nobody has tried it on a real phone.",
+      "options": ["Merge it", "Try it on a phone first"]
+    }
+  ]
+}
+</script>
+<script>
+(() => {
+  const { labels, rows } = JSON.parse(document.getElementById('board-data').textContent);
+  const board = document.getElementById('board');
+  const note = document.getElementById('board-note');
+  const send = document.getElementById('board-send');
+  const add = (parent, tag, className, text) => {
+    const element = parent.appendChild(document.createElement(tag));
+    if (className) element.className = className;
+    if (text) element.textContent = text;
+    return element;
+  };
+  const say = (text, isError) => {
+    note.textContent = text;
+    note.style.color = isError ? 'var(--text-danger)' : 'var(--text-secondary)';
+  };
+  document.getElementById('board-title').textContent = labels.title;
+  send.textContent = labels.send + ' ↗';
+  say(labels.later);
+
+  const answers = rows.map((row) => {
+    const item = add(board, 'fieldset');
+    item.setAttribute('aria-label', row.question);
+    const text = add(item, 'div');
+    add(text, 'p', 'question', row.question);
+    add(text, 'p', 'quiet', row.why);
+    add(text, 'p', 'quiet from', row.from + ', ' + row.no);
+
+    const list = add(item, 'div');
+    let chosen = null;
+    row.options.forEach((option, index) => {
+      const label = add(list, 'label');
+      const radio = add(label, 'input');
+      radio.type = 'radio';
+      radio.name = row.no;
+      radio.addEventListener('click', () => {
+        const again = chosen === option;
+        radio.checked = !again;
+        chosen = again ? null : option;
+        say(labels.later);
+      });
+      radio.addEventListener('change', () => { if (radio.checked) chosen = option; });
+      add(label, 'span', '', option);
+      if (index === 0) add(label, 'span', 'quiet', labels.recommended);
+    });
+    const remark = add(list, 'input');
+    remark.type = 'text';
+    remark.placeholder = labels.other;
+    remark.setAttribute('aria-label', row.question + ' ' + labels.other);
+    remark.setAttribute('aria-describedby', 'board-note');
+    remark.dataset.shareEdit = 'remark-' + row.no;
+    remark.addEventListener('input', () => say(labels.later));
+    return () => {
+      const answer = [chosen, remark.value.trim()].filter(Boolean).join('. ');
+      return answer && row.no + ' (' + row.question + '): ' + answer;
+    };
+  });
+
+  send.addEventListener('click', () => {
+    const given = answers.map((answer) => answer()).filter(Boolean);
+    if (!given.length) { say(labels.empty, true); return; }
+    sendPrompt(given.join('\n'));
+    say(labels.sent);
+  });
+})();
+</script>

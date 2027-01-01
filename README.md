@@ -1,13 +1,25 @@
 # studio-kit
 
-Two Claude Code plugins for running a project like a small studio. You talk to one chat, the producer. It keeps the
-roadmap, brings you the decisions and starts a session for each piece of work: a developer, a QA, and for games also a
-designer, an artist and others.
+Two Claude Code plugins for running a project like a small studio. You follow one chat, the producer. It keeps the
+roadmap, brings you the decisions as a board to click, and starts a session for each piece of work: a developer, a QA,
+and for games also an artist, an effects maker and others.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/pipeline-dark.svg">
   <img src="docs/pipeline.svg" width="1000" alt="An idea passes five stops: design, try, build, check and merge. Try is used only when unsure. Build splits into one branch per role. What fails at check goes back to build. You decide something at every stop.">
 </picture>
+
+You approve a plan once. The producer then goes from building to QA, sends back what failed, and starts the next package
+by itself. It comes back to you for a decision, for something only you can judge, when a package fails QA twice, and
+before every merge.
+
+Behind the producer, each subject of your project has a chat of its own, such as general design, levels or characters.
+You say everything to the producer; it takes your message apart and passes each point to the right chat. It also looks
+over all the chats by itself, so a question that came up in one of them ends up on your board. You can talk to a
+subject's chat directly when you want to go deeper, and the producer hears what came out.
+
+It asks little: what is easy to undo it settles itself and shows you with the result. After each merge it archives the
+finished chats, deletes their merged branches and keeps the roadmap short, which also saves usage.
 
 Chats can be closed at any point. The roadmap, the decisions and the rules are files in your project, and every new chat
 reads them first. Nothing is merged, pushed or released until you say so. The one thing the producer commits by itself
@@ -20,7 +32,8 @@ is its own notes: roadmap, decisions and design notes, because the other session
 | Skill | What it does |
 |---|---|
 | `/studio:setup` | asks a few questions about the project and writes its starting files |
-| `/studio:producer` | keeps the roadmap, splits the work, starts and tracks the sessions |
+| `/studio:producer` | keeps the roadmap, splits the work, runs the sessions from one approval to a checked result |
+| `/studio:lead` | thinks one subject through, writes its design notes, reports to the producer |
 | `/studio:design-review` | weighs an idea against the project's pillars and past decisions |
 | `/studio:developer` | builds one designed package on its own branch, tests it and tidies it |
 | `/studio:qa` | gives a pass or fail with evidence, and fixes nothing |
@@ -33,7 +46,7 @@ not a security boundary. The other tells each new chat where the project stands.
 
 | Skill | What it does |
 |---|---|
-| `/studio-game:game-designer` | rules, scoring, difficulty and progression |
+| `/studio-game:game-designer` | rules, goals, economy, difficulty and progression |
 | `/studio-game:level-designer` | levels, rhythm and the order of difficulty |
 | `/studio-game:vfx` | effects and shaders that tell the player what just happened |
 | `/studio-game:artist` | pictures, palettes, icons and UI art |
@@ -64,16 +77,18 @@ claude plugin install studio-game@studio-kit --scope project
 ```
 
 **3. Open a new chat in that folder** and run `/studio:setup`. It asks for the name, the kind of project, the language
-you want to talk in and the pillars: the few rules every change is judged against. Files you already have are never
-overwritten.
+you want to talk in, the subjects that get a chat, and the pillars: the few rules every change is judged against.
+Files you already have are never overwritten.
 
 **4. Commit the new files,** including `.claude/settings.json` and `.claude/studio/`. Role sessions work in git
 worktrees and only see what is committed.
 
-**5. Run `/studio:producer`** and say what you want to make.
+**5. Run `/studio:producer`** and say what you want to make. It opens a subject's chat when the first
+point for it comes up.
 
-The producer can start sessions by itself in the Claude desktop app. Elsewhere it gives you the brief to paste into a
-new chat. `/studio-game:vfx-check` also needs ffmpeg. The kit is tested on macOS and Linux, not on Windows.
+The producer can start sessions by itself in the Claude desktop app. Elsewhere, such as in a terminal, it gives you
+each brief to paste into a new chat, and the next one when you bring back the report, and does the subject chats' work
+itself. `/studio-game:vfx-check` also needs ffmpeg. The kit is tested on macOS and Linux, not on Windows.
 
 A teammate, or you on another computer, does steps 1 and 2 again in the cloned project.
 

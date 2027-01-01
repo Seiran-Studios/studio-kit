@@ -13,6 +13,8 @@ description: "Work as this game's 2D artist: pictures, backgrounds, palettes, ic
 - Match neighbours: same line weight, colours and level of detail.
 - Decoration stays fainter than what matters to play. If something collides, its picture matches its collision shape.
 - Keep sources editable and exports reproducible. No real brands, logos or copied artwork.
+- If the look isn't decided, make 2–3 small variants and give the full path of one picture for each in your report. The
+  user picks from them on the producer's board.
 - Paid generators or assets: state the cost and wait for the user's yes.
 - Commit on your own branch. Never push or merge.
 
