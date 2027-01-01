@@ -61,7 +61,7 @@ You need [Claude Code](https://claude.com/claude-code), git and Python 3.
 **1. Add the kit,** once per computer:
 
 ```bash
-claude plugin marketplace add aserhatsahin/studio-kit
+claude plugin marketplace add Seiran-Studios/studio-kit
 ```
 
 **2. Install it in your project's folder.** Run `git init` first if the project is new.
