@@ -46,6 +46,7 @@ not a security boundary. The other tells each new chat where the project stands.
 
 | Skill | What it does |
 |---|---|
+| `/studio-game:new-game` | turns a short idea into a researched concept and a project ready for the producer |
 | `/studio-game:game-designer` | rules, goals, economy, difficulty and progression |
 | `/studio-game:level-designer` | levels, rhythm and the order of difficulty |
 | `/studio-game:vfx` | effects and shaders that tell the player what just happened |
@@ -53,6 +54,7 @@ not a security boundary. The other tells each new chat where the project stands.
 | `/studio-game:sound` | sounds, music and haptics |
 | `/studio-game:vfx-check` | scores an effect frame by frame, by someone who did not make it |
 | `/studio-game:playtest-log` | turns testers' comments into findings and decisions |
+| `/studio-game:mobile-check` | checks a phone game against what players and the app stores expect, and lists what is left for you to do |
 
 ## Get started
 
@@ -79,6 +81,13 @@ claude plugin install studio-game@studio-kit --scope project
 **3. Open a new chat in that folder** and run `/studio:setup`. It asks for the name, the kind of project, the language
 you want to talk in, the subjects that get a chat, and the pillars: the few rules every change is judged against.
 Files you already have are never overwritten.
+
+For a new game you only have an idea for, run `/studio-game:new-game` with the idea instead. It researches the market,
+shows you a concept to approve, sets the project up and goes on as the producer:
+
+```
+/studio-game:new-game You are a snail racing through a giant's garden. Avoid: gore. Ad-free price: $2.99
+```
 
 **4. Commit the new files,** including `.claude/settings.json` and `.claude/studio/`. Role sessions work in git
 worktrees and only see what is committed.

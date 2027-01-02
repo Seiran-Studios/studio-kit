@@ -1,6 +1,6 @@
 {
   "name": "studio-game",
-  "description": "Game add-on for studio: game designer, level designer, VFX, artist, sound, effect check and playtest log.",
+  "description": "Game add-on for studio: new game from an idea, game designer, level designer, VFX, artist, sound, effect check, playtest log and mobile check.",
   "license": "MIT",
   "dependencies": ["studio"]
 }

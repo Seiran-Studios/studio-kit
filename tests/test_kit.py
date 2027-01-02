@@ -247,6 +247,11 @@ class Kit(unittest.TestCase):
             for plugin, skill in re.findall(r"/(studio(?:-game)?):([a-z-]+)", path.read_text()):
                 self.assertTrue((plugins / plugin / "skills" / skill / "SKILL.md").exists(), f"{path}: {skill}")
 
+    def test_readme_lists_every_skill(self):
+        readme = (SOURCE.parent.parent / "README.md").read_text()
+        for path in SOURCE.parent.glob("*/skills/*/SKILL.md"):
+            self.assertIn(f"| `/{path.parts[-4]}:{path.parts[-2]}` |", readme)
+
 
 if __name__ == "__main__":
     unittest.main()
