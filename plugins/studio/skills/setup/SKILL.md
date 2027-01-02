@@ -10,7 +10,8 @@ Kit script: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/project.py"`. Run it from th
 
 1. **Look first.** What is in the folder? Is it a git repository? Is there a `CLAUDE.md`, a `docs/` or a
    `.claude/studio/project.json` already? If the last one exists, use `/studio:update` instead; that also finishes
-   a setup that was interrupted. If it is not a git
+   a setup that was interrupted. If there is nothing but an idea for a new game, offer `/studio-game:new-game`; it
+   comes back here with the answers. If it is not a git
    repository, ask whether to run `git init`: worktrees and the whole flow need it.
 2. **Ask,** in the user's language, only what the folder and the chat don't answer:
    - the name, and one or two sentences on what it is and for whom;

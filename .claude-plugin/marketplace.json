@@ -11,7 +11,7 @@
     {
       "name": "studio-game",
       "source": "./plugins/studio-game",
-      "description": "Game add-on: game designer, level designer, VFX, artist, sound, effect check and playtest log. Needs studio."
+      "description": "Game add-on: new game from an idea, game designer, level designer, VFX, artist, sound, effect check, playtest log and mobile check. Needs studio."
     }
   ]
 }
